@@ -1,0 +1,9 @@
+# Core (needed everywhere, including the sequential oracle)
+numpy>=1.24
+matplotlib>=3.5
+
+# Distributed runs only. Inside Docker this builds against the system OpenMPI
+# (installed in the Dockerfile). On a bare machine you need an MPI runtime first
+# (e.g. `sudo apt-get install -y openmpi-bin libopenmpi-dev`) OR just use the
+# sequential oracle (src/simulate.py), which needs no MPI and gives identical numbers.
+mpi4py>=3.1
