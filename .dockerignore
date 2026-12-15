@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.git/
+data/_raw/
+results/_timing_np*.json
+results/_*.json
+docs/
+*.pdf

@@ -1,0 +1,57 @@
+# A 3-machine MPI cluster, built by hand with Docker -- exactly like the labs.
+#
+#   node1  = master (you launch mpiexec here; it also holds the results volume)
+#   node2  = worker
+#   node3  = worker
+#
+# Each node advertises 2 MPI slots (see docker/hostfile) => 6 ranks total:
+#   1 server (rank 0) + 5 workers (ranks 1..5)  ->  matches "5 clients" nicely.
+#
+# Quick start (from the project root):
+#   python scripts/download_mnist.py                       # once, needs internet
+#   docker compose -f docker/docker-compose.yml up -d --build
+#   docker compose -f docker/docker-compose.yml exec -u mpiuser node1 \
+#       mpiexec --hostfile docker/hostfile -n 6 \
+#       python src/federated.py --algo fedprox --split noniid --seed 42 --mu 0.01
+#   docker compose -f docker/docker-compose.yml down
+
+services:
+  node1:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: fedmpi:latest
+    container_name: fed-node1
+    hostname: node1
+    networks: [fednet]
+    working_dir: /app
+    volumes:
+      - ../results:/app/results      # results land back on the host
+      - ../data:/app/data            # share the cached dataset
+    command: /usr/sbin/sshd -D
+
+  node2:
+    image: fedmpi:latest             # reuses the image built by node1
+    container_name: fed-node2
+    hostname: node2
+    depends_on: [node1]
+    networks: [fednet]
+    working_dir: /app
+    volumes:
+      - ../data:/app/data
+    command: /usr/sbin/sshd -D
+
+  node3:
+    image: fedmpi:latest
+    container_name: fed-node3
+    hostname: node3
+    depends_on: [node1]
+    networks: [fednet]
+    working_dir: /app
+    volumes:
+      - ../data:/app/data
+    command: /usr/sbin/sshd -D
+
+networks:
+  fednet:
+    driver: bridge
