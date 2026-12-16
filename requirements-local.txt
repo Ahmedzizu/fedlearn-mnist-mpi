@@ -1,0 +1,13 @@
+# Local, no-sudo MPI runtime for running the distributed code on a BARE machine
+# (one that has no system MPI and where you cannot apt-get install OpenMPI).
+#
+# The `mpich` wheel ships a self-contained MPICH (its own mpicc + mpiexec) into
+# the virtualenv, so `mpi4py` can build against it without root. Install it
+# BEFORE mpi4py:
+#
+#     python3 -m venv .venv
+#     .venv/bin/pip install -r requirements-local.txt   # mpich first
+#     .venv/bin/pip install -r requirements.txt         # then numpy/matplotlib/mpi4py
+#
+# NOT needed inside Docker (the image already has system OpenMPI).
+mpich>=4.2

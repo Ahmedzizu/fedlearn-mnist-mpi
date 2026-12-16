@@ -1,0 +1,28 @@
+{
+  "runs": [
+    {
+      "n_processes": 2,
+      "n_workers": 1,
+      "wall_time_sec": 40.90569063514522,
+      "final_accuracy": 0.4677
+    },
+    {
+      "n_processes": 3,
+      "n_workers": 2,
+      "wall_time_sec": 32.923502297720006,
+      "final_accuracy": 0.4677
+    },
+    {
+      "n_processes": 4,
+      "n_workers": 3,
+      "wall_time_sec": 30.880455103289023,
+      "final_accuracy": 0.4677
+    },
+    {
+      "n_processes": 6,
+      "n_workers": 5,
+      "wall_time_sec": 28.064083666213264,
+      "final_accuracy": 0.4677
+    }
+  ]
+}
